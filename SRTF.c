@@ -11,9 +11,11 @@ struct Process
     int waiting;
     int turnaround;
 };
+
 int main()
 {
-    int n; scanf("%d", &n);
+    int n;
+    scanf("%d", &n);
 
     struct Process p[n];
 
@@ -27,11 +29,16 @@ int main()
 
     int completed = 0, currentTime = 0, prev = -1;
 
+    printf("\nGantt Chart:\n");
+    printf("--------------------------------------------------\n");
+    printf("%d", currentTime);
+
     while (completed < n)
     {
         int idx = -1;
         int minRem = INT_MAX;
 
+        // Find process with shortest remaining time
         for (int i = 0; i < n; i++)
         {
             if (p[i].arrival <= currentTime && p[i].remaining > 0)
@@ -50,6 +57,12 @@ int main()
             continue;
         }
 
+        if (prev != idx)
+        {
+            printf(" -- P%d -- ", p[idx].pid);
+            prev = idx;
+        }
+
         p[idx].remaining--;
         currentTime++;
 
@@ -58,7 +71,11 @@ int main()
             p[idx].completion = currentTime;
             completed++;
         }
+
+        printf("%d", currentTime);
     }
+
+    printf("\n--------------------------------------------------\n");
 
     float avgWT = 0, avgTAT = 0;
 
